@@ -1,0 +1,103 @@
+{:orcpub.dnd.e5/key :test-plugin
+ :name "Test Plugin"
+ :description "A small test plugin for validation"
+ :orcpub.dnd.e5/races
+ {:dwarf
+  {:name "Dwarf"
+   :description "Bold and hardy, dwarves are known as skilled warriors, miners, and workers of stone and metal."
+   :size :medium
+   :speed 25
+   :ability-bonuses {:con 2}
+   :darkvision 60
+   :languages [:common :dwarvish]
+   :traits [{:name "Dwarven Resilience"
+             :description "You have advantage on saving throws against poison."}
+            {:name "Stonecunning"
+             :description "You gain proficiency in History checks related to stonework."}]}
+  :elf
+  {:name "Elf"
+   :description "Elves are a magical people of otherworldly grace, living in the world but not entirely part of it."
+   :size :medium
+   :speed 30
+   :ability-bonuses {:dex 2}
+   :darkvision 60
+   :languages [:common :elvish]
+   :traits [{:name "Keen Senses"
+             :description "You have proficiency in the Perception skill."}
+            {:name "Fey Ancestry"
+             :description "You have advantage on saving throws against being charmed."}]}}
+ 
+ :orcpub.dnd.e5/classes
+ {:fighter
+  {:name "Fighter"
+   :hit-die 10
+   :armor-proficiencies [:light :medium :heavy :shields]
+   :weapon-proficiencies [:simple :martial]
+   :saving-throw-proficiencies [:str :con]
+   :skill-options {:choose 2 :from [:acrobatics :animal-handling :athletics :history :insight :intimidation :perception :survival]}}
+  :wizard
+  {:name "Wizard"
+   :hit-die 6
+   :spellcasting-ability :int
+   :armor-proficiencies []
+   :weapon-proficiencies [:dagger :dart :sling :quarterstaff :light-crossbow]
+   :saving-throw-proficiencies [:int :wis]
+   :skill-options {:choose 2 :from [:arcana :history :insight :investigation :medicine :religion]}}}
+ 
+ :orcpub.dnd.e5/spells
+ {:fireball
+  {:name "Fireball"
+   :level 3
+   :school :evocation
+   :casting-time "1 action"
+   :range "150 feet"
+   :components "V, S, M"
+   :duration "Instantaneous"
+   :description "A bright streak flashes from your pointing finger to a point you choose within range and then blossoms with a low roar into an explosion of flame."
+   :spell-lists [:wizard :sorcerer]}
+  :cure-wounds
+  {:name "Cure Wounds"
+   :level 1
+   :school :evocation
+   :casting-time "1 action"
+   :range "Touch"
+   :components "V, S"
+   :duration "Instantaneous"
+   :description "A creature you touch regains a number of hit points equal to 1d8 + your spellcasting ability modifier."
+   :spell-lists [:bard :cleric :druid :paladin :ranger]}}
+ 
+ :orcpub.dnd.e5/feats
+ {:alert
+  {:name "Alert"
+   :description "Always on the lookout for danger, you gain the following benefits: You can't be surprised while you are conscious, other creatures don't gain advantage on attack rolls against you as a result of being unseen by you."
+   :modifiers [{:type :initiative :value 5}]}
+  :lucky
+  {:name "Lucky"
+   :description "You have inexplicable luck that seems to kick in at just the right moment. You have 3 luck points."}}
+ 
+ :orcpub.dnd.e5/backgrounds
+ {:acolyte
+  {:name "Acolyte"
+   :description "You have spent your life in the service of a temple to a specific god or pantheon of gods."
+   :skill-proficiencies [:insight :religion]
+   :languages 2
+   :feature-name "Shelter of the Faithful"
+   :feature-description "As an acolyte, you command the respect of those who share your faith."}}
+ 
+ :orcpub.dnd.e5/items
+ {:longsword
+  {:name "Longsword"
+   :type :weapon
+   :subtype :martial-melee
+   :cost-value 15
+   :cost-unit :gp
+   :weight 3
+   :weapon-properties {:damage "1d8" :damage-type :slashing :versatile "1d10"}}
+  :chain-mail
+  {:name "Chain Mail"
+   :type :armor
+   :subtype :heavy
+   :cost-value 75
+   :cost-unit :gp
+   :weight 55
+   :armor-properties {:ac 16 :strength-requirement 13}}}}

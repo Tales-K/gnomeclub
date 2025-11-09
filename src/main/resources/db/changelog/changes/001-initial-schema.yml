@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-initial-schema
+      author: gnomeclub
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: plugins
+      changes:
+        - sqlFile:
+            path: db/changelog/changes/001-initial-schema.sql
+            splitStatements: true
+            stripComments: true
+      rollback:
+        - sql: DROP TABLE IF EXISTS items CASCADE;
+        - sql: DROP TABLE IF EXISTS backgrounds CASCADE;
+        - sql: DROP TABLE IF EXISTS feats CASCADE;
+        - sql: DROP TABLE IF EXISTS spells CASCADE;
+        - sql: DROP TABLE IF EXISTS character_classes CASCADE;
+        - sql: DROP TABLE IF EXISTS races CASCADE;
+        - sql: DROP TABLE IF EXISTS plugins CASCADE;
+
